@@ -1,0 +1,13 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>data_0mk_icon.ico</ApplicationIcon>
+    <RootNamespace>BackupFoldersRAR</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="data_0mk_icon.ico" />
+  </ItemGroup>
+</Project>

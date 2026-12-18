@@ -1,33 +1,42 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows.Forms;
 using System.Runtime.InteropServices;
+using System.Text;
+using System.Windows.Forms;
 
 namespace BackupFoldersRAR
 {
-    static class Program
+    internal static class Program
     {
         /// <summary>
         /// The main entry point for the application.
+        /// With no arguments the WinForms user interface is shown, with any
+        /// argument the text menu is started instead.
         /// </summary>
         [STAThread]
-        static void Main()
+        private static void Main(string[] args)
         {
-            if (Environment.GetCommandLineArgs().Length == 1)
+            if (args.Length == 0)
             {
-                Application.EnableVisualStyles();
                 Application.SetHighDpiMode(HighDpiMode.SystemAware);
+                Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
                 Application.Run(new frmMain());
             }
             else
             {
-                NativeMethods.AllocConsole();
-                Console.WriteLine("hello there");
-                Console.ReadLine();
-                frmMain.CmdRun();
+                if (NativeMethods.GetConsoleWindow() == IntPtr.Zero)
+                    NativeMethods.AllocConsole();
+
+                try
+                {
+                    Console.OutputEncoding = Encoding.UTF8;
+                }
+                catch
+                {
+                    // Not possible when the output is redirected to a pipe.
+                }
+
+                Environment.ExitCode = ConsoleMenu.Run();
             }
         }
     }
@@ -35,6 +44,9 @@ namespace BackupFoldersRAR
     internal static class NativeMethods
     {
         [DllImport("kernel32.dll")]
-        internal static extern Boolean AllocConsole();
+        internal static extern bool AllocConsole();
+
+        [DllImport("kernel32.dll")]
+        internal static extern IntPtr GetConsoleWindow();
     }
 }
